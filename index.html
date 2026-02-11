@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ARTE METAL - Construa Seu Food Truck — Premium</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg-1: #0f1724;
+      --bg-2: #071028;
+      --card: rgba(255,255,255,0.06);
+      --glass: rgba(255,255,255,0.06);
+      --accent: linear-gradient(90deg,#ff7a59,#ffb86b);
+      --muted: rgba(255,255,255,0.65);
+      --glass-border: rgba(255,255,255,0.08);
+      --success: #4ade80;
+      --danger: #fb7185;
+      --glass-blur: 10px;
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    html,body{
+      height:100%;
+      margin:0;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(255,122,89,0.06), transparent 8%),
+                  radial-gradient(900px 500px at 90% 90%, rgba(255,184,107,0.04), transparent 10%),
+                  linear-gradient(180deg,var(--bg-1),var(--bg-2));
+      color:#e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:32px;
+      box-sizing:border-box;
+    }
+
+    .container{
+      width:100%;
+      max-width:1100px;
+      display:grid;
+      grid-template-columns: 1fr 420px;
+      gap:28px;
+      align-items:start;
+    }
+
+    header.app-header{
+      grid-column:1 / -1;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      margin-bottom:6px;
+    }
+
+    .brand{
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+
+    .logo{
+      width:56px;
+      height:56px;
+      border-radius:12px;
+      background:var(--accent);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      box-shadow: 0 6px 30px rgba(255,122,89,0.12);
+      font-weight:800;
+      color:#fff;
+      font-size:20px;
+    }
+
+    h1{
+      margin:0;
+      font-size:20px;
+      letter-spacing:-0.2px;
+      font-weight:700;
+    }
+
+    p.lead{
+      margin:0;
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    /* Left panel */
+    .panel{
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border:1px solid var(--glass-border);
+      border-radius:14px;
+      padding:22px;
+      backdrop-filter: blur(var(--glass-blur));
+      box-shadow: 0 8px 30px rgba(2,6,23,0.6);
+    }
+
+    .options{
+      display:grid;
+      gap:16px;
+    }
+
+    .option{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      padding:12px;
+      border-radius:10px;
+      transition:transform .18s ease, box-shadow .18s ease;
+      background: linear-gradient(180deg, rgba(255,255,255,0.01), transparent);
+      border:1px solid rgba(255,255,255,0.02);
+    }
+
+    .option:hover{ transform:translateY(-4px); box-shadow: 0 10px 30px rgba(2,6,23,0.6); }
+
+    .option .meta{
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+
+    .option label{
+      font-weight:600;
+      font-size:14px;
+      display:block;
+    }
+
+    .control{
+      display:flex;
+      gap:8px;
+      align-items:center;
+    }
+
+    .stepper{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      background:rgba(255,255,255,0.02);
+      padding:6px;
+      border-radius:8px;
+      border:1px solid rgba(255,255,255,0.03);
+    }
+
+    .stepper button{
+      background:transparent;
+      border:0;
+      color:var(--muted);
+      width:34px;
+      height:34px;
+      display:inline-grid;
+      place-items:center;
+      font-size:18px;
+      cursor:pointer;
+      border-radius:8px;
+    }
+
+    .stepper button:active{ transform:scale(.98); }
+
+    .value{
+      min-width:36px;
+      text-align:center;
+      font-weight:700;
+      color:#fff;
+    }
+
+    /* Right panel (preview + summary) */
+    .summary{
+      position:sticky;
+      top:32px;
+      height:fit-content;
+    }
+
+    .preview{
+      border-radius:12px;
+      overflow:hidden;
+      padding:18px;
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      align-items:stretch;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border:1px solid var(--glass-border);
+    }
+
+    .truck-visual{
+      height:160px;
+      border-radius:10px;
+      background: linear-gradient(90deg,#0b1220,#0f1a2a);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:rgba(255,255,255,0.9);
+      font-weight:700;
+      letter-spacing:1px;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .truck-visual::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      background: linear-gradient(120deg, rgba(255,255,255,0.02), transparent 30%);
+      pointer-events:none;
+    }
+
+    .badge{
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+      padding:8px 12px;
+      border-radius:999px;
+      background:linear-gradient(90deg,#0f1724, rgba(255,255,255,0.02));
+      border:1px solid rgba(255,255,255,0.03);
+      font-weight:700;
+      font-size:13px;
+    }
+
+    .price{
+      font-size:28px;
+      font-weight:800;
+      color:transparent;
+      background:linear-gradient(90deg,#fff,#ffd6b3);
+      -webkit-background-clip:text;
+      background-clip:text;
+    }
+
+    .summary-list{
+      display:grid;
+      gap:8px;
+      margin-top:8px;
+    }
+
+    .summary-item{
+      display:flex;
+      justify-content:space-between;
+      color:var(--muted);
+      font-size:14px;
+      padding:8px;
+      border-radius:8px;
+      background:rgba(255,255,255,0.01);
+      border:1px solid rgba(255,255,255,0.02);
+    }
+
+    .actions{
+      display:flex;
+      gap:12px;
+      margin-top:12px;
+    }
+
+    .btn{
+      flex:1;
+      padding:12px 14px;
+      border-radius:10px;
+      border:0;
+      cursor:pointer;
+      font-weight:700;
+      font-size:14px;
+    }
+
+    .btn.primary{
+      background:var(--accent);
+      color:#08101a;
+      box-shadow: 0 8px 30px rgba(255,122,89,0.12);
+    }
+
+    .btn.ghost{
+      background:transparent;
+      border:1px solid rgba(255,255,255,0.06);
+      color:var(--muted);
+    }
+
+    footer.note{
+      grid-column:1 / -1;
+      margin-top:6px;
+      color:var(--muted);
+      font-size:13px;
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      align-items:center;
+    }
+
+    /* Responsive */
+    @media (max-width:980px){
+      .container{ grid-template-columns: 1fr; }
+      .summary{ position:relative; top:0; }
+    }
+
+    /* small helper */
+    .muted{ color:var(--muted); font-size:13px; }
+    .kpi{ font-weight:800; font-size:18px; color:#fff; }
+  </style>
+</head>
+<body>
+  <div class="container" role="application" aria-label="Food Truck Builder">
+    <header class="app-header">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">FT</div>
+        <div>
+          <h1>ARTE METAL - Construa Seu Food Truck</h1>
+          <p class="lead">Configure seu food truck com visual premium e preço estimado</p>
+        </div>
+      </div>
+      <div class="badge" aria-hidden="true">Versão Premium</div>
+    </header>
+
+    <!-- Left: opções -->
+    <section class="panel" aria-labelledby="config-title">
+      <h2 id="config-title" style="margin:0 0 12px 0;">Configuração</h2>
+
+      <div class="options" id="options">
+
+        <!-- Coberta -->
+        <div class="option" data-key="coberta" aria-live="polite">
+          <div class="meta">
+            <div>
+              <label for="coberta-value">Coberta</label>
+              <div class="muted">Escolha o modelo de coberta</div>
+            </div>
+          </div>
+          <div class="control">
+            <div class="stepper" role="group" aria-label="Coberta">
+              <button class="dec" data-target="coberta" aria-label="Diminuir coberta">−</button>
+              <div class="value" id="coberta-value">1</div>
+              <button class="inc" data-target="coberta" aria-label="Aumentar coberta">+</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chassi -->
+        <div class="option" data-key="chassi" aria-live="polite">
+          <div class="meta">
+            <div>
+              <label for="chassi-value">Chassi</label>
+              <div class="muted">Robustez do chassi</div>
+            </div>
+          </div>
+          <div class="control">
+            <div class="stepper" role="group" aria-label="Chassi">
+              <button class="dec" data-target="chassi" aria-label="Diminuir chassi">−</button>
+              <div class="value" id="chassi-value">1</div>
+              <button class="inc" data-target="chassi" aria-label="Aumentar chassi">+</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Carroceria -->
+        <div class="option" data-key="carroceria" aria-live="polite">
+          <div class="meta">
+            <div>
+              <label for="carroceria-value">Carroceria</label>
+              <div class="muted">Tipo de carroceria</div>
+            </div>
+          </div>
+          <div class="control">
+            <div class="stepper" role="group" aria-label="Carroceria">
+              <button class="dec" data-target="carroceria" aria-label="Diminuir carroceria">−</button>
+              <div class="value" id="carroceria-value">1</div>
+              <button class="inc" data-target="carroceria" aria-label="Aumentar carroceria">+</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Eixos -->
+        <div class="option" data-key="eixos" aria-live="polite">
+          <div class="meta">
+            <div>
+              <label for="eixos-value">Eixos</label>
+              <div class="muted">Quantidade de eixos</div>
+            </div>
+          </div>
+          <div class="control">
+            <div class="stepper" role="group" aria-label="Eixos">
+              <button class="dec" data-target="eixos" aria-label="Diminuir eixos">−</button>
+              <div class="value" id="eixos-value">1</div>
+              <button class="inc" data-target="eixos" aria-label="Aumentar eixos">+</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div style="margin-top:18px; display:flex; gap:12px; align-items:center;">
+        <div style="flex:1;">
+          <div class="muted">Estimativa rápida de orçamento</div>
+          <div class="kpi" id="est-kpi">Preço: R$ 0</div>
+        </div>
+        <button class="btn ghost" id="resetBtn" aria-label="Resetar configurações">Resetar</button>
+      </div>
+    </section>
+
+    <!-- Right: preview + resumo -->
+    <aside class="summary">
+      <div class="preview panel" aria-labelledby="preview-title">
+        <h3 id="preview-title" style="margin:0;">Resumo do Orçamento</h3>
+
+        <div class="truck-visual" id="truckVisual" role="img" aria-label="Visual do food truck">
+          <div style="text-align:center;">
+            <div style="font-size:14px; color:var(--muted); margin-bottom:6px;">Seu Food Truck</div>
+            <div style="font-size:22px;">Preview Image</div>
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <div class="muted">Resumo</div>
+            <div style="font-weight:800; font-size:18px;" id="summaryTitle">Configuração básica</div>
+          </div>
+          <div class="price" id="priceLabel">R$ 0</div>
+        </div>
+
+        <div class="summary-list" id="summaryList" aria-live="polite">
+          <div class="summary-item"><div>Coberta</div><div id="s-coberta">1</div></div>
+          <div class="summary-item"><div>Chassi</div><div id="s-chassi">1</div></div>
+          <div class="summary-item"><div>Carroceria</div><div id="s-carroceria">1</div></div>
+          <div class="summary-item"><div>Eixos</div><div id="s-eixos">1</div></div>
+        </div>
+
+        <div class="actions">
+          <button class="btn primary" id="confirmBtn">Salvar configuração</button>
+          <button class="btn ghost" id="exportBtn">Exportar resumo</button>
+        </div>
+      </div>
+
+      <footer class="note">
+        <div class="muted">Arte Metal • João Pessoa</div>
+        <div class="muted">Desenvolvido pelo Grupo WOD</div>
+      </footer>
+    </aside>
+  </div>
+
+  <script>
+    // Configuração das opções: min, max, label, peso/preço base
+    const CONFIG = {
+      coberta: {min:1, max:5, label:'Coberta', base: 1200, stepPrice: 450},
+      chassi: {min:1, max:3, label:'Chassi', base: 3000, stepPrice: 1200},
+      carroceria: {min:1, max:4, label:'Carroceria', base: 2000, stepPrice: 800},
+      eixos: {min:1, max:2, label:'Eixos', base: 800, stepPrice: 1500}
+    };
+
+    // Estado inicial
+    const state = {
+      coberta: 1,
+      chassi: 1,
+      carroceria: 1,
+      eixos: 1
+    };
+
+    // Elementos
+    const elements = {
+      coberta: document.getElementById('coberta-value'),
+      chassi: document.getElementById('chassi-value'),
+      carroceria: document.getElementById('carroceria-value'),
+      eixos: document.getElementById('eixos-value'),
+      sCoberta: document.getElementById('s-coberta'),
+      sChassi: document.getElementById('s-chassi'),
+      sCarroceria: document.getElementById('s-carroceria'),
+      sEixos: document.getElementById('s-eixos'),
+      priceLabel: document.getElementById('priceLabel'),
+      estKpi: document.getElementById('est-kpi'),
+      truckVisual: document.getElementById('truckVisual'),
+      summaryTitle: document.getElementById('summaryTitle')
+    };
+
+    // Atualiza UI com base no estado
+    function updateUI(){
+      // values
+      elements.coberta.textContent = state.coberta;
+      elements.chassi.textContent = state.chassi;
+      elements.carroceria.textContent = state.carroceria;
+      elements.eixos.textContent = state.eixos;
+
+      elements.sCoberta.textContent = state.coberta;
+      elements.sChassi.textContent = state.chassi;
+      elements.sCarroceria.textContent = state.carroceria;
+      elements.sEixos.textContent = state.eixos;
+
+      // preço estimado (fórmula simples: soma dos bases + steps)
+      let price = 0;
+      price += CONFIG.coberta.base + (state.coberta - CONFIG.coberta.min) * CONFIG.coberta.stepPrice;
+      price += CONFIG.chassi.base + (state.chassi - CONFIG.chassi.min) * CONFIG.chassi.stepPrice;
+      price += CONFIG.carroceria.base + (state.carroceria - CONFIG.carroceria.min) * CONFIG.carroceria.stepPrice;
+      price += CONFIG.eixos.base + (state.eixos - CONFIG.eixos.min) * CONFIG.eixos.stepPrice;
+
+      // ajuste visual: se preço alto, cor diferente
+      elements.priceLabel.textContent = formatCurrency(price);
+      elements.estKpi.textContent = 'Preço: ' + formatCurrency(price);
+
+      // resumo title
+      elements.summaryTitle.textContent = `Coberta ${state.coberta} • Chassi ${state.chassi} • Carroceria ${state.carroceria} • Eixos ${state.eixos}`;
+
+      // preview visual: simples variação de gradiente e texto
+      const intensity = Math.min(1, (price / 15000));
+      elements.truckVisual.style.background = `linear-gradient(90deg, rgba(15,23,36,1), rgba(15,26,42,1)), linear-gradient(90deg, rgba(255,122,89,${0.06 + intensity*0.18}), rgba(255,184,107,${0.03 + intensity*0.12}))`;
+      elements.truckVisual.style.boxShadow = `inset 0 -40px 80px rgba(0,0,0,${0.25 + intensity*0.15})`;
+    }
+
+    function formatCurrency(v){
+      return v.toLocaleString('pt-BR', {style:'currency', currency:'BRL', maximumFractionDigits:0});
+    }
+
+    // Stepper handlers
+    document.querySelectorAll('.inc').forEach(btn=>{
+      btn.addEventListener('click', e=>{
+        const key = btn.dataset.target;
+        const cfg = CONFIG[key];
+        if(state[key] < cfg.max){ state[key]++; updateUI(); }
+      });
+    });
+
+    document.querySelectorAll('.dec').forEach(btn=>{
+      btn.addEventListener('click', e=>{
+        const key = btn.dataset.target;
+        const cfg = CONFIG[key];
+        if(state[key] > cfg.min){ state[key]--; updateUI(); }
+      });
+    });
+
+    // Reset
+    document.getElementById('resetBtn').addEventListener('click', ()=>{
+      Object.keys(state).forEach(k => state[k] = CONFIG[k].min);
+      updateUI();
+    });
+
+    // Confirm / salvar (exemplo: mostra modal simples)
+    document.getElementById('confirmBtn').addEventListener('click', ()=>{
+      const summary = {
+        coberta: state.coberta,
+        chassi: state.chassi,
+        carroceria: state.carroceria,
+        eixos: state.eixos,
+        price: elements.priceLabel.textContent
+      };
+      // Simples feedback
+      alert('Configuração salva:\n' + JSON.stringify(summary, null, 2));
+    });
+
+    // Exportar resumo (gera texto e copia para clipboard)
+    document.getElementById('exportBtn').addEventListener('click', async ()=>{
+      const text = [
+        'Resumo Food Truck',
+        `Coberta: ${state.coberta}`,
+        `Chassi: ${state.chassi}`,
+        `Carroceria: ${state.carroceria}`,
+        `Eixos: ${state.eixos}`,
+        `Preço estimado: ${elements.priceLabel.textContent}`
+      ].join('\\n');
+      try{
+        await navigator.clipboard.writeText(text);
+        alert('Resumo copiado para a área de transferência.');
+      }catch(e){
+        // fallback
+        const el = document.createElement('textarea');
+        el.value = text;
+        document.body.appendChild(el);
+        el.select();
+        document.execCommand('copy');
+        document.body.removeChild(el);
+        alert('Resumo copiado (fallback).');
+      }
+    });
+
+    // Inicializa
+    updateUI();
+
+    // Acessibilidade: teclas +/- para controlar foco em steppers
+    document.addEventListener('keydown', (e)=>{
+      const active = document.activeElement;
+      if(active && active.classList && active.classList.contains('value')) return;
+      if(e.key === '+' || e.key === '='){
+        // aumenta último control focado ou default coberta
+        state.coberta = Math.min(CONFIG.coberta.max, state.coberta + 1);
+        updateUI();
+      } else if(e.key === '-'){
+        state.coberta = Math.max(CONFIG.coberta.min, state.coberta - 1);
+        updateUI();
+      }
+    });
+  </script>
+</body>
+</html>
