@@ -285,10 +285,32 @@
     }
 
     /* Responsive */
-    @media (max-width:980px){
+    /* @media (max-width:980px){
       .container{ grid-template-columns: 1fr; }
       .summary{ position:relative; top:0; }
+    } */
+
+    /* Otimizacao da Responsividade */
+    @media (max-width: 768px){
+      .container{ 
+        grid-template-columns: 1fr; 
+        padding:16px;
+      }
+      header.app-header{ 
+        flex-direction:column; 
+        align-items:flex-start; 
+        gap:8px;
+      }
+      .truck-visual{ 
+        height:120px; 
+        font-size:18px; 
+      }
+      .btn{ 
+        font-size:13px; 
+        padding:10px; 
+      }
     }
+
 
     /* small helper */
     .muted{ color:var(--muted); font-size:13px; }
@@ -324,10 +346,11 @@
           </div>
           <div class="control">
             <div class="stepper" role="group" aria-label="Coberta">
-              <button class="dec" data-target="coberta" aria-label="Diminuir coberta">−</button>
+              <button class="dec" data-target="coberta" aria-label="Diminuir coberta"><</button>
               <div class="value" id="coberta-value">1</div>
-              <button class="inc" data-target="coberta" aria-label="Aumentar coberta">+</button>
+              <button class="inc" data-target="coberta" aria-label="Aumentar coberta">></button>
             </div>
+            <img id="img-coberta" src="img/coberta1.png" alt="Visual coberta" style="width:60px; border-radius:6px;">
           </div>
         </div>
 
@@ -341,10 +364,11 @@
           </div>
           <div class="control">
             <div class="stepper" role="group" aria-label="Chassi">
-              <button class="dec" data-target="chassi" aria-label="Diminuir chassi">−</button>
+              <button class="dec" data-target="chassi" aria-label="Diminuir chassi"><</button>
               <div class="value" id="chassi-value">1</div>
-              <button class="inc" data-target="chassi" aria-label="Aumentar chassi">+</button>
+              <button class="inc" data-target="chassi" aria-label="Aumentar chassi">></button>
             </div>
+            <img id="img-chassi" src="img/chassi1.png" alt="Visual chassi" style="width:60px; border-radius:6px;">
           </div>
         </div>
 
@@ -358,10 +382,11 @@
           </div>
           <div class="control">
             <div class="stepper" role="group" aria-label="Carroceria">
-              <button class="dec" data-target="carroceria" aria-label="Diminuir carroceria">−</button>
+              <button class="dec" data-target="carroceria" aria-label="Diminuir carroceria"><</button>
               <div class="value" id="carroceria-value">1</div>
-              <button class="inc" data-target="carroceria" aria-label="Aumentar carroceria">+</button>
+              <button class="inc" data-target="carroceria" aria-label="Aumentar carroceria">></button>
             </div>
+            <img id="img-carroceria" src="img/carroceria1.png" alt="Visual carroceria" style="width:60px; border-radius:6px;">
           </div>
         </div>
 
@@ -375,9 +400,9 @@
           </div>
           <div class="control">
             <div class="stepper" role="group" aria-label="Eixos">
-              <button class="dec" data-target="eixos" aria-label="Diminuir eixos">−</button>
+              <button class="dec" data-target="eixos" aria-label="Diminuir eixos"><</button>
               <div class="value" id="eixos-value">1</div>
-              <button class="inc" data-target="eixos" aria-label="Aumentar eixos">+</button>
+              <button class="inc" data-target="eixos" aria-label="Aumentar eixos">></button>
             </div>
           </div>
         </div>
@@ -420,9 +445,18 @@
           <div class="summary-item"><div>Eixos</div><div id="s-eixos">1</div></div>
         </div>
 
+        <div style="margin-top:12px;">
+          <label for="clientName">Nome</label>
+          <input id="clientName" type="text" placeholder="Seu nome" style="width:100%; padding:8px; border-radius:6px; border:1px solid #ccc; margin-bottom:8px;">
+          
+          <label for="clientWhats">WhatsApp</label>
+          <input id="clientWhats" type="text" placeholder="(DDD) 99999-9999" style="width:100%; padding:8px; border-radius:6px; border:1px solid #ccc;">
+        </div>
+
         <div class="actions">
           <button class="btn primary" id="confirmBtn">Salvar configuração</button>
           <button class="btn ghost" id="exportBtn">Exportar resumo</button>
+          <button class="btn primary" id="whatsBtn" style="background:#25D366;">Enviar WhatsApp</button>
         </div>
       </div>
 
@@ -497,6 +531,11 @@
       const intensity = Math.min(1, (price / 15000));
       elements.truckVisual.style.background = `linear-gradient(90deg, rgba(15,23,36,1), rgba(15,26,42,1)), linear-gradient(90deg, rgba(255,122,89,${0.06 + intensity*0.18}), rgba(255,184,107,${0.03 + intensity*0.12}))`;
       elements.truckVisual.style.boxShadow = `inset 0 -40px 80px rgba(0,0,0,${0.25 + intensity*0.15})`;
+
+      // NOVO: atualizar imagens de preview 
+      document.getElementById('img-coberta').src = `img/coberta${state.coberta}.png`; 
+      document.getElementById('img-chassi').src = `img/chassi${state.chassi}.png`; 
+      document.getElementById('img-carroceria').src = `img/carroceria${state.carroceria}.png`;
     }
 
     function formatCurrency(v){
@@ -542,13 +581,13 @@
     // Exportar resumo (gera texto e copia para clipboard)
     document.getElementById('exportBtn').addEventListener('click', async ()=>{
       const text = [
-        'Resumo Food Truck',
+        'Resumo do seu Orçamento:',
         `Coberta: ${state.coberta}`,
         `Chassi: ${state.chassi}`,
         `Carroceria: ${state.carroceria}`,
         `Eixos: ${state.eixos}`,
-        `Preço estimado: ${elements.priceLabel.textContent}`
-      ].join('\\n');
+        `Preço Total (estimado): ${elements.priceLabel.textContent}`
+      ].join('\n');
       try{
         await navigator.clipboard.writeText(text);
         alert('Resumo copiado para a área de transferência.');
@@ -580,6 +619,19 @@
         updateUI();
       }
     });
+
+    // Enviar via WhatsApp 
+    document.getElementById('whatsBtn').addEventListener('click', ()=>{ 
+      const name = document.getElementById('clientName').value.trim(); 
+      const whats = document.getElementById('clientWhats').value.trim(); 
+      const msg = `Olá, meu nome é ${name}. Quero orçamento do Food Truck: Coberta: ${state.coberta} Chassi: ${state.chassi} Carroceria: ${state.carroceria} Eixos: ${state.eixos} Preço estimado: ${elements.priceLabel.textContent} Meu WhatsApp para contato: ${whats}`; 
+      
+      const destino = "5583998810029";
+
+      // Formatar número (remover espaços e símbolos) 
+      const num = whats.replace(/\D/g,''); 
+      const url = `https://wa.me/${destino}?text=${encodeURIComponent(msg)}`; window.open(url, '_blank');
+      });
   </script>
 </body>
 </html>
